@@ -1,4 +1,12 @@
-from flask_pymongo import PyMongo
+import os 
+from pymongo import MongoClient
 
-# Setup MongoDB here
-# mongo = PyMongo(uri="mongodb://localhost:27017/database")
+MONGO_URI = os.getenv("MONGO_URI")
+
+if not MONGO_URI:
+    raise RuntimeError("MONGO_URI environment variable are not set")
+
+client = MongoClient(MONGO_URI)
+
+db = client["webhook_db"]
+events_collection = db["events"]
